@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubermatic-dl-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dl-model
+  template:
+    metadata:
+      labels:
+        app: dl-model
+    spec:
+      containers:
+      - name: dl-model
+        image: acrmp2jhojan.azurecr.io/dl-model:latest
+        ports:
+        - containerPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubermatic-dl-deployment
+spec:
+  type: LoadBalancer
+  selector:
+    app: dl-model
+  ports:
+  - port: 80
+    targetPort: 5000
